@@ -1,0 +1,925 @@
+﻿% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  twocolumn]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Wave 2 Technical Audit: Unconditional Concrete 4D SU(3) Existence Against OpenAI-YM-20261028, Non-Tautological OS/Dirichlet-Duhamel Conditional Bridge Seams, and Offline IBM Heron Phase 3 Hardware Diagnostics},
+  pdfauthor={W. Shukla},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Wave 2 Technical Audit: Unconditional Concrete 4D SU(3) Existence
+Against OpenAI-YM-20261028, Non-Tautological OS/Dirichlet-Duhamel
+Conditional Bridge Seams, and Offline IBM Heron Phase 3 Hardware
+Diagnostics}
+\author{W. Shukla}
+\date{November 21, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+We document and audit Wave 2 of a formal-verification and
+computational-diagnostics program for 4D \(SU(3)\) pure Yang-Mills
+theory. Every mathematical and empirical statement in this report is
+partitioned into three strictly non-overlapping epistemic buckets:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Unconditionally Proved in Lean 4.32.0 (Standard Axioms Only):}
+  Compiling against prebuilt artifacts of \texttt{OpenAI-YM-20261028}
+  (\texttt{Solution.olean}, commit \texttt{3456e5e7...}) with zero
+  \texttt{sorry}, zero custom \texttt{axiom} declarations, and only
+  \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}, we construct
+  the concrete \(3 \times 3\) special unitary gauge group
+  \texttt{OpenAISU3Capstone.su3GaugeGroup}, prove closedness
+  (\texttt{su3Image\_closed}), exponential-map equivalence
+  (\texttt{su3\_generates\_iff}), and Lie simplicity
+  (\texttt{su3Simple}), and instantiate
+  \texttt{YangMills.jointExistence} unconditionally to obtain
+  \textbf{\texttt{OpenAISU3Capstone.su3Theory}} --- a kernel-checked
+  theorem establishing existence of a continuum 4D \(SU(3)\) Wightman
+  Yang-Mills hierarchy without any external existence or infrared
+  premises. On the scaffold side, we also prove abstract ground-state
+  Dirichlet double-commutator identities
+  (\texttt{ground\_state\_double\_commutator\_dirichlet\_identity}),
+  exact spectator-link vanishing
+  (\texttt{dirichlet\_spectator\_links\_vanish}), discrete Duhamel
+  telescoping identities
+  (\texttt{discrete\_duhamel\_telescoping\_identity}), and automatic
+  continuous-time lifting of discrete OS contraction
+  (\texttt{semigroupExpClustering\_of\_discreteSemigroupGap}).
+\item
+  \textbf{Conditional (``If \(X\), Then Mass Gap'') Reduction / Bridge
+  Lemmas --- Explicitly NOT Proofs of the Mass Gap:} Theorems
+  \texttt{OpenAISU3Capstone.su3\_mass\_gap\_from\_os\_dirichlet\_duhamel},
+  \texttt{OpenAISU3Capstone.wightmanMassGap\_of\_osDirichletDuhamelData},
+  \texttt{DirichletPoincareFormSplitData.to\_hasMassGap}, and
+  \texttt{FullDouglasTransport.completes\_a1\_from\_approximate\_rg\_duhamel}
+  establish valid formal implications from explicit Osterwalder-Schrader
+  (OS) contraction, uniform Dirichlet-Poincare coercivity, and UV-damped
+  Duhamel intertwining hypotheses to \texttt{WightmanMassGap\ T\ Delta}
+  or \texttt{HasMassGap}. \textbf{Instantiating those hypotheses
+  uniformly as \(L \to \infty\) and \(a \to 0\) on concrete 4D \(SU(3)\)
+  Wilson lattice gauge theory remains the unsolved Millennium Prize
+  problem.} No conditional wrapper theorem in this archive constitutes a
+  proof of the continuum mass gap, and we adopt a strict \textbf{Wave 3
+  No-Wrapper Rule} forbidding further conditional \texttt{structure}
+  wrappers in favor of unassumed concrete \texttt{SU(3)} Wilson-action
+  estimates.
+\item
+  \textbf{Finite-Volume Classical and Quantum Hardware Diagnostics (Zero
+  Extra QPU Seconds):} We archive \texttt{5,280} classical \(SU(3)\)
+  three-slice lattice configurations (\(\beta = 5.85, 6.00\)),
+  \texttt{276}-dimensional Peter-Weyl double-commutator verification
+  (max error \texttt{3.553e-15}), and an offline vectorized re-audit
+  (\texttt{0.0} additional QPU seconds; \texttt{9,208} s =
+  \texttt{153.47} min remaining on IBM Quantum) of all \texttt{8} live
+  IBM Heron r2 (\texttt{ibm\_kingston}, \texttt{ibm\_marrakesh}) Phase 3
+  jobs archived in \texttt{audit/ibm\_heron\_phase3\_raw\_counts.npz}.
+  We resolve two anomalies from the live campaign: (i) mixed-basis QWC
+  projections previously inflated reported qutrit
+  \texttt{\textbar{}11\textgreater{}} leakage
+  (\texttt{30.27\%}--\texttt{39.59\%}), whereas pure computational-basis
+  \texttt{all-Z} shots isolate physical+readout
+  \texttt{\textbar{}11\textgreater{}} leakage to
+  \texttt{6.35\%}--\texttt{15.72\%}
+  (\texttt{cal\ \textbar{}00\textgreater{}} readout baseline
+  \texttt{4.04\%}--\texttt{10.84\%}); and (ii) exact depolarizing
+  algebra
+  \(G_{1d}(\alpha) = \alpha + \alpha(1-\alpha)\langle O_1 \rangle_{\mathrm{ex}}^2 + (1-\alpha)\mu_{\mathrm{Haar}}(O_1^2)\)
+  explains why \(G_{1d} > 1\) at weak coupling (\(g^2 = 0.8\)) and why
+  naive linear Ratio-ZNE overshoots to \texttt{3.54789} vs exact
+  \texttt{2.26165} (\texttt{56.872\%} error, missing the
+  \texttt{99.73\%} CI), while Fold-(1,3) and Mirror-Scale Moment-ZNE
+  restore \texttt{99.73\%} CI coverage at \(g^2 = 0.8\) and reach
+  \texttt{0.401\%} error at \(g^2 = 1.2\) and \texttt{0.471\%} error at
+  \(g^2 = 2.0\). We also document negative/limiting results cleanly:
+  unconstrained non-mirror \texttt{Q\_leak} spectral floors fail
+  (\texttt{survives\_positively\ =\ false}) without stabilizer
+  post-selection or mirror calibration, and an independent multi-gate
+  \texttt{n8n} + Perplexity \texttt{sonar-pro} audit recommends holding
+  public Wave 2 release until standalone provenance and continuum
+  follow-ups are complete.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{1. Scope \& Epistemic Boundary (Zero-Wrapper
+Audit)}\label{scope-epistemic-boundary-zero-wrapper-audit}
+
+Formal verification projects in mathematical physics risk conflating
+\emph{conditional infrastructure} (``given structure \texttt{X}, deduce
+conclusion \texttt{Y}'') with an \emph{unconditional proof of
+\texttt{Y}}. Classical numerical simulations and small-system quantum
+experiments likewise cannot discharge infinite-volume (\(L \to \infty\))
+or continuum (\(a \to 0\)) analytical bounds in Lean's kernel. To
+enforce complete mathematical candor, Table 1 separates every Wave 2
+output into its exact epistemic tier.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Bucket
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status \& Logical Force
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Representative Verified Artifacts / Theorems
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What It Does \textbf{NOT} Establish
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{1. Unconditional Lean 4.32.0} & Proved in Lean kernel on
+\texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}} (\texttt{0}
+\texttt{sorry}, \texttt{0} custom axioms) & \texttt{su3GaugeGroup},
+\texttt{su3Simple}, \textbf{\texttt{su3Theory}}
+(\texttt{YangMills.jointExistence}),
+\texttt{ground\_state\_double\_commutator\_dirichlet\_identity},
+\texttt{discrete\_duhamel\_telescoping\_identity},
+\texttt{semigroupExpClustering\_of\_discreteSemigroupGap} & Does
+\textbf{not} prove exponential decay \(\Delta > 0\) on \(\Omega^\perp\)
+or the Clay mass gap \\
+\textbf{2. Conditional Bridges (``If \(X\), then Gap'')} & Valid Lean
+implication \(X \implies \text{MassGap}\); premise \(X\) is
+\textbf{unproved} on 4D \(SU(3)\) &
+\texttt{su3\_mass\_gap\_from\_os\_dirichlet\_duhamel},
+\texttt{wightmanMassGap\_of\_osDirichletDuhamelData},
+\texttt{DirichletPoincareFormSplitData.to\_hasMassGap},
+\texttt{FullDouglasTransport.completes\_a1\_from\_approximate\_rg\_duhamel}
+& Does \textbf{not} prove \(X\) holds uniformly as
+\(L \to \infty, a \to 0\); instantiating \(X\) is the open Clay
+problem \\
+\textbf{3. Finite-Volume Classical \& QPU Diagnostics} & Empirical
+IEEE-754 computation (\texttt{5,280} configs) and NISQ hardware sampling
+(\texttt{8q} \texttt{2x2}, \texttt{12q} \texttt{3x2}) &
+\texttt{dirichlet\_os\_patch\_results.json},
+\texttt{three\_slice\_v2\_5280.json},
+\texttt{ibm\_heron\_phase3\_offline\_audit\_results.json},
+\texttt{n8n\_wave2\_referee\_verdict.json} & Zero formal proof force for
+\(L \to \infty, a \to 0\); unconstrained \texttt{Q\_leak} floors fail
+without leakage control \\
+\end{longtable}
+
+\subsection{1.1 Premise-to-Obligation Audit of the Infrared
+Seam}\label{premise-to-obligation-audit-of-the-infrared-seam}
+
+In \texttt{OpenAI-YM-20261028}, \texttt{YM.EveryPhase.Decay} proves an
+algebraic clustering rate
+\(0 \le \langle A, (e^{-sH} - P_0)A \rangle \le M s^{-2}\) in every pure
+phase, which suffices for vacuum uniqueness (\texttt{W0.uniqueVacuum})
+and continuum Wightman construction (\texttt{YangMills.jointExistence}),
+but does not supply an exponential gap \(\Delta > 0\). Our Wave 2 Lean
+module \texttt{YM\_SU3\_FoundationsAndOSSeam.lean} removes the circular
+\texttt{hJoint} and tautological \texttt{âˆƒ\ Î”,\ WightmanMassGap\ T\ Î”}
+premises present in an earlier internal draft and replaces them with
+\texttt{HierarchyOSDirichletDuhamelData\ T\ Î”}
+(\texttt{SU3InfraredOSDirichletDuhamelHypothesis}). Table 2 maps each
+assumed field directly to the unsolved Clay analytical obligation it
+represents.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Field in \texttt{HierarchyOSDirichletDuhamelData}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact Mathematical Content Assumed in \texttt{hIR}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Open Clay / Constructive QFT Obligation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{Î”\_str\_pos}, \texttt{M\_poincare\_pos} & Uniform positive
+retained-space gap \(\Delta_{\mathrm{str}} > 0\) and Dirichlet-Poincare
+remainder floor \(M_{\mathrm{poincare}} > 0\) & Proving
+uniform-in-\((L,a)\) IR coercivity of the continuum/blocked \(SU(3)\)
+Hamiltonian form on \(\Omega^\perp\) \\
+\texttt{Î·\_nonneg}, \texttt{Î·\_lt\_one}, \texttt{duhamel\_contractive} &
+Form-relative mixing \(\eta < 1\) and step defect \(\delta_0 \ge 0\)
+with
+\(e^{-(1-\eta)\min(\Delta_{\mathrm{str}}, M_{\mathrm{poincare}})} + \delta_0 < 1\)
+& Controlling RG cross-couplings and Duhamel errors uniformly across all
+blocking scales \(a_k \to 0\) \\
+\texttt{os\_semigroup\_witness} (part 1) & Concrete
+\texttt{YM.OS.Semigroup} unit-step contraction
+\(\|S.E(1) x\| \le (e^{-\gamma_0} + \delta_0)\|x\|\) on
+\(\ker S.\mathrm{orth}\) & Upgrading OpenAI's \(O(s^{-2})\)
+\texttt{Decay.lean} estimate to uniform exponential contraction
+\(O(e^{-\Delta s})\) \\
+\texttt{os\_semigroup\_witness} (part 2) &
+\texttt{SemigroupExpClustering\ S\ (exp\ Î³)\ Î³} \(\implies\)
+\texttt{energyMomentum.projection\ (SubgapMassShell\ Î³)\ =\ 0} &
+Analytic continuation / spectral-projection transfer from Euclidean OS
+clustering on \(H_{\mathrm{os}}\) to the reconstructed Wightman
+\texttt{energyMomentum} measure \\
+\end{longtable}
+
+Once those premises are supplied, Lean unconditionally proves: (i)
+\(\Delta = -\log(e^{-(1-\eta)\min(\Delta_{\mathrm{str}}, M_{\mathrm{poincare}})} + \delta_0) > 0\),
+(ii) discrete exponential clustering
+\texttt{DiscreteSemigroupGap\ S\ Î”}, (iii) continuous-time exponential
+clustering \texttt{SemigroupExpClustering\ S\ (Real.exp\ Î”)\ Î”} using
+\texttt{YM.OS.Semigroup.norm\_decrease} in
+\texttt{OpenAISU3Capstone.semigroupExpClustering\_of\_discreteSemigroupGap},
+(iv) \texttt{WightmanMassGap\ T\ Î”}, and (v) vanishing of every state's
+diagonal energy-momentum measure on \texttt{SubgapMassShell\ Î”}. Again,
+deriving the four table inputs from the 4D \(SU(3)\) Wilson measure as
+\(L \to \infty, a \to 0\) is entirely open.
+
+\subsection{1.2 Wave 3 No-Wrapper Rule}\label{wave-3-no-wrapper-rule}
+
+To prevent architectural stagnation around conditional signatures, we
+adopt an explicit constraint for Wave 3: \textbf{no new conditional
+\texttt{structure} hypotheses wrapping mass-gap conclusions will be
+added.} Subsequent Lean formalizations must target
+\textbf{unconditional, unassumed theorems proved directly from concrete
+4D (or lattice) \(SU(3)\) Wilson-action definitions}, such as: (a) a
+concrete infinite-volume strong-coupling exponential decay theorem for
+\(\beta < \beta_0\) (e.g., Osterwalder-Seiler / Dobrushin uniqueness on
+\texttt{SU(3)}), or (b) an explicit analytical bound on the 2:1
+\texttt{SU(3)} block-spin intertwining defect \(\|T_c P - P T_f\|\)
+without assuming convergence of a continuum gap parameter.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{2. Unconditional Concrete SU(3) Construction Against
+OpenAI-YM-20261028}\label{unconditional-concrete-su3-construction-against-openai-ym-20261028}
+
+\subsection{2.1 Architecture and Pinned
+Environment}\label{architecture-and-pinned-environment}
+
+\texttt{OpenAI-YM-20261028}
+(\texttt{git\ commit\ 3456e5e75cf8d4cd558955a5c7638fba2d68f464},
+toolchain \texttt{leanprover/lean4:v4.32.0}) proved
+\texttt{YangMills.jointExistence} polymorphically over
+\texttt{{[}GaugeGroup\ G{]}} and \texttt{IsSimpleGaugeGroup\ G},
+instantiating only \texttt{SU(2)} in \texttt{ConcreteSU2.lean}.
+Following \texttt{ConcreteSU2.lean} so that importing the heavy
+\texttt{Solution.olean} remains tactic-free and memory-safe, we split
+the concrete \texttt{SU(3)} development into three files tracked in
+\texttt{openai\_ym\_capstone/}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{YM\_SU3\_FoundationsAndOSSeam.lean} (\texttt{1,031} lines,
+  \texttt{SHA-256:\ c33ad9a4e8d6bca51577a7a46f5dd46746fcab34dc0f5e29175aa1a4a965277b}):
+  imports \texttt{PublicTheory}, \texttt{PublicWilson},
+  \texttt{ChallengeSpec}, and \texttt{YM.OS.Core}. Proves closedness
+  (\texttt{su3Image\_closed}), bi-directional exponential-generator
+  characterization (\texttt{su3\_generates\_iff}) via spectral
+  diagonalization and Frechet differentiation at \(t = 0\), Lie algebra
+  simplicity (\texttt{su3LieAlgebra\_simple}, \texttt{su3Simple}) via
+  concrete Gell-Mann matrices (\texttt{gellMannMatrix},
+  \texttt{ad(i\textbackslash{}lambda\_2)},
+  \texttt{ad(i\textbackslash{}lambda\_7)} root projections), and the Â§4
+  OS/Dirichlet-Duhamel clustering bridge.
+\item
+  \texttt{YM\_ConcreteSU3\_Capstone.lean} (\texttt{74} lines,
+  \texttt{SHA-256:\ bbdd6f4452b5488100d6d92f24de2df841f81db67367b143dbd53546c58f5254}):
+  imports \texttt{Solution} and \texttt{YM\_SU3\_FoundationsAndOSSeam}.
+  Unconditionally proves \texttt{su3Theory}
+  (\texttt{YangMills.jointExistence\ su3GaugeGroup\ su3Simple}) and
+  exposes the conditional corollary
+  \texttt{su3\_mass\_gap\_from\_os\_dirichlet\_duhamel}.
+\item
+  \texttt{AuditSU3Kernel.lean} (\texttt{61} lines,
+  \texttt{SHA-256:\ ebdfc8fa50afb9328bfe9c88e174eb4ac2794ab072eb26a48529470a4a746b40}):
+  modeled on \texttt{OpenAI-YM-20261028/VerifyJoint.lean}, using
+  \texttt{(â†\ getEnv).setExporting\ false} and walking the reachable
+  dependency graph \texttt{ci.getUsedConstantsAsSet} across all
+  \texttt{9} exported roots.
+\end{itemize}
+
+Building \texttt{Solution} locally on Windows exhausted the host virtual
+commit limit during parallel memory-mapping of \texttt{18,121}
+Mathlib/YM modules (\texttt{MapViewOfFile} \texttt{.olean.private}
+failures). We verified \texttt{YM\_SU3\_FoundationsAndOSSeam.lean} both
+locally on SSD (\texttt{rc\ =\ 0} in \texttt{95.24} s) and in full
+3-stage Modal Linux verification
+(\texttt{modal\_verify\_concrete\_su3\_capstone.py}), staging
+\texttt{44,037} \texttt{.olean}, \texttt{.olean.private},
+\texttt{.olean.server}, and \texttt{.ir} files from Modal volume
+\texttt{ym-audit-cache-v2} onto local container NVMe
+\texttt{/tmp/ym\_nvme} with 64 threads (\texttt{91.98} s). All pinned
+\texttt{OpenAI-YM-20261028} SHA-256 digests (\texttt{lean-toolchain},
+\texttt{PublicTheory.lean}, \texttt{PublicWilson.lean},
+\texttt{ChallengeSpec.lean}, \texttt{Solution.lean},
+\texttt{ConcreteSU2.lean}) were verified unchanged against commit
+\texttt{3456e5e75cf8d4cd558955a5c7638fba2d68f464}.
+
+\subsection{\texorpdfstring{2.2 Kernel Audit Receipt
+(\texttt{concrete\_su3\_verify\_receipt.json})}{2.2 Kernel Audit Receipt (concrete\_su3\_verify\_receipt.json)}}\label{kernel-audit-receipt-concrete_su3_verify_receipt.json}
+
+The full Modal Linux run completed with \texttt{elapsed\_s\ =\ 196.1},
+\texttt{foundations\_returncode\ =\ 0} (\texttt{74.38} s),
+\texttt{capstone\_returncode\ =\ 0} (\texttt{14.46} s),
+\texttt{kernel\_audit\_returncode\ =\ 0} (\texttt{12.69} s),
+\texttt{has\_sorry\ =\ false}, and
+\texttt{static\_forbidden\_token\_total\ =\ 0} across all four audited
+source files (\texttt{YM\_SU3\_FoundationsAndOSSeam.lean},
+\texttt{YM\_ConcreteSU3\_Capstone.lean},
+\texttt{DouglasTheoremTransport.lean},
+\texttt{WilsonLoopGramFormGapBridge.lean}). \texttt{AuditSU3Kernel.lean}
+checked \texttt{70} reachable declarations in namespace
+\texttt{OpenAISU3Capstone} (\texttt{isUnsafe\ =\ false},
+\texttt{isPartial\ =\ false}, zero \texttt{.axiomInfo}, zero
+\texttt{.opaqueInfo}) and confirmed that every one of the \texttt{9}
+root endpoints depends strictly on
+\texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{KERNEL\_ROOT\_OK OpenAISU3Capstone.su3GaugeGroup                           axioms=[propext, Classical.choice, Quot.sound]}
+\NormalTok{KERNEL\_ROOT\_OK OpenAISU3Capstone.su3Image\_closed                         axioms=[propext, Classical.choice, Quot.sound]}
+\NormalTok{KERNEL\_ROOT\_OK OpenAISU3Capstone.su3\_generates\_iff                       axioms=[propext, Classical.choice, Quot.sound]}
+\NormalTok{KERNEL\_ROOT\_OK OpenAISU3Capstone.su3Simple                               axioms=[propext, Classical.choice, Quot.sound]}
+\NormalTok{KERNEL\_ROOT\_OK OpenAISU3Capstone.su3Theory                               axioms=[propext, Classical.choice, Quot.sound]}
+\NormalTok{KERNEL\_ROOT\_OK OpenAISU3Capstone.dirichlet\_poincare\_and\_duhamel\_positive\_rate axioms=[propext, Classical.choice, Quot.sound]}
+\NormalTok{KERNEL\_ROOT\_OK OpenAISU3Capstone.semigroupExpClustering\_of\_discreteSemigroupGap axioms=[propext, Classical.choice, Quot.sound]}
+\NormalTok{KERNEL\_ROOT\_OK OpenAISU3Capstone.wightmanMassGap\_of\_osDirichletDuhamelData axioms=[propext, Classical.choice, Quot.sound]}
+\NormalTok{KERNEL\_ROOT\_OK OpenAISU3Capstone.su3\_mass\_gap\_from\_os\_dirichlet\_duhamel axioms=[propext, Classical.choice, Quot.sound]}
+\NormalTok{KERNEL\_NAMESPACE\_AUDIT\_PASS declarations\_checked=70 roots\_verified=9}
+\end{Highlighting}
+\end{Shaded}
+
+Local scaffold compilation in
+\texttt{Yang-Mills-Lean-4-Scaffold-Archive}
+(\texttt{lake\ build\ DouglasTheoremTransport\ WilsonLoopGramFormGapBridge})
+is likewise verified clean alongside \texttt{OpenAI-YM-20261028}
+remaining untouched on tracked git status. Note that
+\texttt{OpenAISU3Capstone.su3Theory} inherits its axioms and definitions
+from the pre-audited \texttt{OpenAI-YM-20261028} codebase
+(\texttt{3456e5e7...}), whose internal soundness is accepted as the
+upstream baseline.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{3. Classical SU(3) Peter-Weyl \& Three-Slice Lattice
+Diagnostics}\label{classical-su3-peter-weyl-three-slice-lattice-diagnostics}
+
+\subsection{\texorpdfstring{3.1 Elimination of the Extensive \(-E_0\)
+Penalty and \(9/16\) OS Centering
+(\texttt{dirichlet\_os\_patch\_results.json})}{3.1 Elimination of the Extensive -E\_0 Penalty and 9/16 OS Centering (dirichlet\_os\_patch\_results.json)}}\label{elimination-of-the-extensive--e_0-penalty-and-916-os-centering-dirichlet_os_patch_results.json}
+
+An earlier finite-volume Electric Comparison inequality
+(\texttt{ElectricComparisonFormSplitData} in
+\texttt{WilsonLoopGramFormGapBridge.lean} Â§4) subtracted an extensive
+ground-state upper bound \(-E_0 \propto -N_{\mathrm{plaq}}/g^2\),
+forcing the bare-Haar remainder floor negative past critical coupling
+(\(g^2 < 7.79423\) on \(3^3\) with \(81\) plaquettes and \(g^2 < 12.0\)
+on \(4^3\) with \(192\) plaquettes). Formalizing the ground-state
+Doob/Dirichlet double-commutator identity in Â§9
+(\texttt{ground\_state\_double\_commutator\_dirichlet\_identity},
+\texttt{ground\_state\_dirichlet\_sum\_of\_squares},
+\texttt{dirichlet\_spectator\_links\_vanish},
+\texttt{extensive\_e0\_wall\_vs\_dirichlet\_elimination}) removes
+\(-E_0\) algebraically whenever \([M_f, H_B] = 0\).
+
+Exact numerical verification in the \texttt{276}-dimensional
+\texttt{SU(3)} Peter-Weyl single-plaquette basis confirms
+machine-precision agreement
+(\texttt{max\_lie\_derivative\_vs\_fierz\_err\ =\ 1.653e-10},
+\texttt{max\_su3\_trace\_range\_violation\ =\ 0.0},
+\texttt{disjoint\_spectator\_electric\_cross\_E2\ =\ 0.0} across 15
+observables on \(3^3\), \texttt{dirichlet\_E0\_subtraction\ =\ 0.0})
+over \(g^2 \in [0.8, 25.0]\):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(g^2\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact \(E_0^{(1p)}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Eigen Residual
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Excitation LHS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Double-Commutator RHS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Abs Error
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{25.0} & \texttt{0.119988} & \texttt{1.741e-17} &
+\texttt{33.34333507} & \texttt{33.34333507} & \texttt{0.0} \\
+\texttt{15.0} & \texttt{0.1999444} & \texttt{3.349e-17} &
+\texttt{20.01667467} & \texttt{20.01667467} & \texttt{3.553e-15} \\
+\texttt{10.0} & \texttt{0.29981215} & \texttt{9.335e-17} &
+\texttt{13.35836026} & \texttt{13.35836026} & \texttt{1.776e-15} \\
+\texttt{5.0} & \texttt{0.59848873} & \texttt{1.396e-16} &
+\texttt{6.71687827} & \texttt{6.71687827} & \texttt{8.882e-16} \\
+\texttt{2.0} & \texttt{1.47545358} & \texttt{1.44e-13} &
+\texttt{2.79448962} & \texttt{2.79448962} & \texttt{8.882e-16} \\
+\texttt{1.2} & \texttt{2.37736671} & \texttt{5.389e-16} &
+\texttt{1.81491003} & \texttt{1.81491003} & \texttt{4.441e-16} \\
+\texttt{0.8} & \texttt{3.29129142} & \texttt{2.073e-15} &
+\texttt{1.34671238} & \texttt{1.34671238} & \texttt{2.22e-16} \\
+\end{longtable}
+
+Furthermore, because the real trace of \(SU(3)\) matrices takes values
+in \([-3/2, 3]\) (Waitz/deltoid bound), shifting the OS plaquette
+observable by \(c_{\mathrm{opt}} = 0.75\) reduces
+\(\sup_{U \in SU(3)} |\operatorname{Re} \operatorname{Tr} U - c|\) from
+\texttt{3.0} to \texttt{2.25}, cutting the norm-squared factor in the OS
+dressing bound by an exact factor \((9/4)^2 / 3^2 = 9/16 = 0.5625\)
+(\texttt{1459.0} \(\to\) \texttt{821.125} on \(3^3\), \texttt{3457.0}
+\(\to\) \texttt{1945.0} on \(4^3\)). Again, this resolves an
+\emph{internal finite-volume algebraic artifact}; proving a uniform
+continuum Poincare floor \(M_{\mathrm{poincare}} > 0\) on
+\(\Omega^\perp \cap \ker P\) remains an open analytic problem.
+
+\subsection{\texorpdfstring{3.2 \texttt{5,280}-Configuration Three-Slice
+Transfer Diagnostics
+(\texttt{three\_slice\_v2\_5280.json})}{3.2 5,280-Configuration Three-Slice Transfer Diagnostics (three\_slice\_v2\_5280.json)}}\label{configuration-three-slice-transfer-diagnostics-three_slice_v2_5280.json}
+
+We re-analyzed \texttt{5,280} pure \(SU(3)\) gauge configurations
+(\texttt{2,640} at \(\beta = 5.85\) and \texttt{2,640} at
+\(\beta = 6.00\), each across \texttt{22} independent streams of
+\texttt{120} configurations, spatial-only blocking
+\(12^3 \times 12 \to 6^3 \times 12 \to 3^3 \times 12\) with \(L_t = 12\)
+unblocked and physical box \(L/r_0 = 2.9554\) at \(\beta = 5.85\),
+\(2.2356\) at \(\beta = 6.00\)). Four quantitative conclusions emerge:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Shrinking Discrete Duhamel Defect Toward Smaller Lattice
+  Spacing:} The empirical 1-step intertwining defect
+  \(\delta_1 = \|E_1\|_{\mathrm{op}}\) for Rank-3
+  \texttt{Flavor729\_Multiscale} drops from
+  \texttt{0.05704\ +/-\ 0.00383} at \(\beta = 5.85\) to
+  \texttt{0.04707\ +/-\ 0.00324} at \(\beta = 6.00\)
+  (\texttt{delta\_1\_ratio\_6p00\_over\_5p85\ =\ 0.82521}, a
+  \texttt{-17.48\%} reduction; normalized ratio
+  \(\delta_1 / \|P_{10}\|_{\mathrm{op}}\) drops from
+  \texttt{0.08363\ +/-\ 0.00556} to \texttt{0.07028\ +/-\ 0.00480}).
+  Telescoping identities hold to \texttt{\textless{}=\ 2.805e-17} across
+  all ranks and couplings, with empirical \(m\)-step norms decreasing
+  monotonically (\(m = 1 \dots 4\):
+  \texttt{0.04707\ -\textgreater{}\ 0.01150\ -\textgreater{}\ 0.00237\ -\textgreater{}\ 0.00047}
+  at \(\beta = 6.00\), Rank 3).
+\item
+  \textbf{Honest Smearing Control Attribution (Rank 3 vs.~Rank 4):} At
+  Rank 3 on two-step composed \(12^3 \to 6^3 \to 3^3\)
+  \texttt{coarse\_plaq\_1x1}, \texttt{Flavor729} beats unsmeared
+  \texttt{Conv\_BareWilson} (\texttt{+0.95875\ pp}, \(z = 10.84\),
+  \texttt{21/22} LOSO at \(\beta = 5.85\); \texttt{+1.31274\ pp},
+  \(z = 13.04\), \texttt{22/22} LOSO at \(\beta = 6.00\)) and
+  \texttt{Matched\_APE012\_PlaqOnly} (\texttt{+0.76695\ pp},
+  \(z = 7.20\), \texttt{22/22} at \(\beta = 5.85\);
+  \texttt{+0.55072\ pp}, \(z = 4.79\), \texttt{18/22} at
+  \(\beta = 6.00\)), \textbf{but trails} unsupervised
+  \texttt{Pooled\_MultiAPE\_PCA} (\texttt{-0.11818\ pp} at
+  \(\beta=5.85\), \texttt{-0.28102\ pp} at \(\beta=6.00\)) and
+  \texttt{Matched\_APE2\_Wilson} (\texttt{-0.43573\ pp},
+  \texttt{-0.76122\ pp}). Thus at Rank 3, spatial link smearing rather
+  than Heisenberg Flavor indexing drove peak capture. Expanding to
+  \textbf{Rank 4}, however, enables \texttt{Flavor729} on
+  \texttt{coarse\_plaq\_1x1} to outperform
+  \texttt{Pooled\_MultiAPE\_PCA} by \texttt{+0.13838\ +/-\ 0.05404\ pp}
+  (\(z = 2.56\), \texttt{17/22}) at \(\beta = 5.85\) and
+  \textbf{\texttt{+0.37560\ +/-\ 0.07498\ pp} (\texttt{+5.01}
+  \(\sigma\), \texttt{18/22} LOSO)} at \(\beta = 6.00\)
+  (\texttt{5.26347\%} vs \texttt{4.88787\%}), while
+  \texttt{Matched\_APE2\_Wilson} still leads by \texttt{0.09480\ pp}
+  (\texttt{5.35828\%}, \(z = -2.13\)).
+\item
+  \textbf{Why Unsmeared \(8a \times 8a\) (\texttt{coarse\_sq\_2x2} on
+  \(3^3\)) Failed:} Rather than projection collapse, unsmeared
+  \(8a \times 8a\) loops on \(3^3\) have intrinsic correlator
+  \texttt{SNR\ =\ -0.68} (\(\beta=5.85\)) and \texttt{-1.06}
+  (\(\beta=6.00\)) at \(\delta = 1\) (pure perimeter-law UV noise).
+  Across the \(12^3 \to 6^3\) step with \texttt{APE\ =\ 2} spatial
+  smearing, \(4a \times 4a\) \texttt{sq\_2x2} capture rises cleanly to
+  \texttt{25.128\%\ /\ 29.577\%\ /\ 34.803\%} at \(\beta = 5.85\)
+  (\texttt{R3\ /\ R4\ /\ R12}) and
+  \texttt{26.110\%\ /\ 31.014\%\ /\ 37.047\%} at \(\beta = 6.00\).
+\item
+  \textbf{Falsification on Larger Unblocked Loops at Step 2:} On
+  \texttt{coarse\_rect\_1x2} and \texttt{coarse\_chair\_6},
+  pre-registered \texttt{gate1\_two\_step\_overlap} returned
+  \texttt{false} (\texttt{COMPOSITION\_FALSIFIED\_AT\_STEP\_2}),
+  limiting two-step composed overlap claims strictly to
+  \texttt{coarse\_plaq\_1x1}.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{4. Offline IBM Heron r2 Hardware Re-Audit (0.0 Extra QPU
+Seconds)}\label{offline-ibm-heron-r2-hardware-re-audit-0.0-extra-qpu-seconds}
+
+Between Phase 1 (\texttt{ibm\_kingston}, \texttt{dc0ik7ts2omc7389c0a0},
+\texttt{7} s, TREX electric energy \texttt{3.995224\ +/-\ 0.015635} vs
+\texttt{4.0}, \texttt{0.1194\%} error), Phase 2 (\texttt{ibm\_kingston},
+\texttt{dc0ke5lhdvas73bjks9g}, \texttt{136} s, \(g^2 = 1.2\) Rayleigh
+gap \texttt{2.75133} vs \texttt{2.99583}, \texttt{8.162\%} error), and
+the Phase 3 campaign (\texttt{1401.0} s = \texttt{23.35} min across
+\texttt{8} jobs on \texttt{ibm\_kingston} and \texttt{ibm\_marrakesh}),
+\texttt{1592} s were consumed from the \texttt{10800} s allocation,
+leaving \textbf{\texttt{9208} s (\texttt{153.47} min)} conserved
+untouched.
+
+After saving raw job bitstrings locally into
+\texttt{audit/ibm\_heron\_phase3\_raw\_counts.npz} (\texttt{1,341,641}
+bytes,
+\texttt{SHA-256:\ 3190f43e85e34b21c71bff20a1a5a0b3bdca4528c84a4dc87f8764afe4d639ac}),
+we executed
+\texttt{audit/heron\_phase3\_offline\_leakage\_and\_moment\_zne\_audit.py\ -\/-offline}
+(\texttt{qpu\_seconds\_spent\_by\_audit\ =\ 0.0},
+\texttt{max\_c6bd93a\_replay\_diff\ =\ 2.682e-06}) using vectorized
+Walsh-Hadamard transforms over the \(2^8 = 256\) basis states.
+
+\subsection{\texorpdfstring{4.1 Disentangling True
+\texttt{\textbar{}11\textgreater{}} Qutrit Leakage From Mixed QWC Basis
+Rotations}{4.1 Disentangling True \textbar11\textgreater{} Qutrit Leakage From Mixed QWC Basis Rotations}}\label{disentangling-true-11-qutrit-leakage-from-mixed-qwc-basis-rotations}
+
+In the physical qutrit encoding per plaquette
+(\texttt{\textbar{}00\textgreater{},\ \textbar{}01\textgreater{},\ \textbar{}10\textgreater{}}
+physical; \texttt{\textbar{}11\textgreater{}} unphysical), the earlier
+live report computed \texttt{qutrit\_11\_leakage\_fraction} across
+\emph{all QWC measurement groups mixed together}, yielding
+\texttt{30.27\%}--\texttt{39.59\%} (even
+\texttt{27.97\%}--\texttt{30.45\%} on \texttt{FakeKingston}). Evaluating
+noiseless exact statevectors reveals that a \texttt{100\%}-noiseless
+statevector yields \texttt{all\_z\_exact\_11\_fraction\ =\ 0.0} in
+computational \texttt{all-Z} shots, whereas measuring \(X\) or \(Y\)
+Pauli strings rotates computational \texttt{\textbar{}00\textgreater{}}
+by \(H^{\otimes 2}\) or \((S^\dagger H)^{\otimes 2}\) to put
+\texttt{25\%} probability mass on bitstring \texttt{11}, creating a
+\texttt{25.04\%}--\texttt{29.91\%} noiseless baseline under naive
+bitstring aggregation! Filtering strictly to \textbf{\texttt{all-Z}
+(\texttt{ZZZZZZZZ}) circuits} removes basis-rotation artifacts and
+isolates actual physical + readout leakage across all \texttt{7}
+eight-qubit runs (Table 3).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Run Tag (Scale \texttt{s})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Backend
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact Mixed \texttt{\textbar{}11\textgreater{}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\texttt{all-Z} \texttt{\textbar{}11\textgreater{}} (Per-Plaq Mean)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cal \texttt{\textbar{}00\textgreater{}}
+\texttt{\textbar{}11\textgreater{}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mirror \texttt{\textbar{}11\textgreater{}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Legacy Mixed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TREX \texttt{eps\_leak} (\texttt{99.73\%} UB)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{g2=1.2} (\texttt{s=1}) & \texttt{kingston} & \texttt{26.00\%} &
+\textbf{\texttt{6.35\%}} (\texttt{1.76\%}) & \texttt{4.52\%} &
+\texttt{17.48\%} & \texttt{31.78\%} & \texttt{5.26\%}
+(\texttt{6.84\%}) \\
+\texttt{g2=1.2} (\texttt{s=3}) & \texttt{kingston} & \texttt{26.00\%} &
+\textbf{\texttt{11.59\%}} (\texttt{3.13\%}) & \texttt{7.55\%} &
+\texttt{33.37\%} & \texttt{36.02\%} & \texttt{9.24\%}
+(\texttt{11.29\%}) \\
+\texttt{g2=0.8} (\texttt{s=1}) & \texttt{kingston} & \texttt{25.04\%} &
+\textbf{\texttt{9.31\%}} (\texttt{2.56\%}) & \texttt{4.04\%} &
+\texttt{16.41\%} & \texttt{30.27\%} & \texttt{6.89\%}
+(\texttt{8.67\%}) \\
+\texttt{g2=0.8} (\texttt{s=3}) & \texttt{kingston} & \texttt{25.04\%} &
+\textbf{\texttt{15.72\%}} (\texttt{4.39\%}) & \texttt{6.22\%} &
+\texttt{32.06\%} & \texttt{34.08\%} & \texttt{12.22\%}
+(\texttt{14.52\%}) \\
+\texttt{g2=0.8} (\texttt{s=1}) & \texttt{marrakesh} & \texttt{25.04\%} &
+\textbf{\texttt{12.99\%}} (\texttt{3.43\%}) & \texttt{10.84\%} &
+\texttt{23.99\%} & \texttt{32.91\%} & \texttt{10.24\%}
+(\texttt{12.48\%}) \\
+\texttt{g2=2.0} (\texttt{s=1}) & \texttt{kingston} & \texttt{29.91\%} &
+\textbf{\texttt{6.67\%}} (\texttt{1.82\%}) & \texttt{4.46\%} &
+\texttt{18.29\%} & \texttt{35.40\%} & \texttt{6.01\%}
+(\texttt{7.46\%}) \\
+\texttt{g2=2.0} (\texttt{s=3}) & \texttt{kingston} & \texttt{29.91\%} &
+\textbf{\texttt{10.81\%}} (\texttt{3.07\%}) & \texttt{8.37\%} &
+\texttt{35.68\%} & \texttt{39.59\%} & \texttt{8.76\%}
+(\texttt{10.70\%}) \\
+\end{longtable}
+
+\subsection{\texorpdfstring{4.2 Exact Depolarizing Mechanism for
+\(G_{1d} > 1\) and the \(g^2 = 0.8\) Naive Ratio-ZNE
+Failure}{4.2 Exact Depolarizing Mechanism for G\_\{1d\} \textgreater{} 1 and the g\^{}2 = 0.8 Naive Ratio-ZNE Failure}}\label{exact-depolarizing-mechanism-for-g_1d-1-and-the-g2-0.8-naive-ratio-zne-failure}
+
+At \(g^2 = 0.8\), the unnormalized excitation \(O_1|\Omega\rangle\) is
+normalized offline by dividing by its exact vacuum norm, while the full
+state is depolarized as
+\(\rho(\alpha) = \alpha |\Omega\rangle\langle\Omega| + (1-\alpha) I / 2^8\).
+Under this channel, the measured Gram norm
+\(G_{1d} = \operatorname{Tr}[\rho(\alpha) O_1^2]\) obeys the exact
+closed-form identity: \[
+G_{1d}(\alpha) = \alpha + \alpha(1-\alpha)\langle O_1 \rangle_{\mathrm{ex}}^2 + (1-\alpha)\,\mu_{\mathrm{Haar}}(O_1^2),
+\] where the second term arises because
+\((O_1 - \langle O_1 \rangle_{\mathrm{ex}})^2 = O_1^2 - 2\langle O_1 \rangle_{\mathrm{ex}} O_1 + \langle O_1 \rangle_{\mathrm{ex}}^2\)
+has expectation \(1\) on \(|\Omega\rangle\) whereas the operator matrix
+uses vacuum-subtracted variance only cleanly at \(\alpha = 1\). At
+\(g^2 = 0.8\), \(\langle O_1 \rangle_{\mathrm{ex}} = 1.973927\) so
+\(\langle O_1 \rangle_{\mathrm{ex}}^2 = 3.896389\)
+(\(\mu_{\mathrm{Haar}}(O_1^2) = 0.90501\)). Substituting
+\texttt{alpha\_mirror\ =\ 0.86417} yields
+\(G_{1d}^{\mathrm{depol}} = 1.444457\)
+(\texttt{G\_1d\_depol\_matrix\_eval\ =\ 1.444457}, matching full
+\(256 \times 256\) matrix evaluation to \texttt{6} decimals; measured
+\texttt{G\_1d\ =\ 1.346796}, predicting \texttt{lam\_depol\ =\ 3.08671}
+vs measured \texttt{3.11391} at \texttt{s=1}, and predicting
+\texttt{lam\_depol\ =\ 2.25856} vs measured \texttt{2.24595} at
+\texttt{s=3}). At \(g^2 = 1.2\)
+(\(\langle O_1 \rangle_{\mathrm{ex}}^2 = 0.62047\)),
+\texttt{G\_1d\_exact\_depol\_formula\ =\ 1.027982} vs measured
+\texttt{1.029083} (\texttt{s=1}).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(g^2\) (\texttt{exact})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\texttt{s=1} Gap (\texttt{s=3})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Naive Ratio Lin (Rel Err, \texttt{99.73\%} CI, In?)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fold-(1,3) Moment-ZNE (Err, \texttt{99.73\%} CI, In?)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mirror-Scale Moment-ZNE (Err, \texttt{99.73\%} CI, In?)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{1.2} (\texttt{2.99583}) & \texttt{2.77703} (\texttt{2.45055}) &
+\texttt{2.94027} (\texttt{1.855\%}, \texttt{{[}2.41541,\ 3.41437{]}},
+\textbf{Y}) & \texttt{2.94403} (\texttt{1.729\%},
+\texttt{{[}2.33952,\ 3.41988{]}}, \textbf{Y}) & \textbf{\texttt{3.00784}
+(\texttt{0.401\%}}, \texttt{{[}2.27803,\ 3.56597{]}}, \textbf{Y}) \\
+\texttt{0.8} (\texttt{2.26165}) & \texttt{3.11391} (\texttt{2.24595}) &
+\texttt{3.54789} (\textbf{\texttt{56.872\%}},
+\texttt{{[}2.53122,\ 4.43917{]}}, \textbf{N}) & \texttt{3.49323}
+(\texttt{54.455\%}, \textbf{\texttt{{[}2.07891,\ 4.36180{]}}},
+\textbf{Y}) & \texttt{3.59859} (\texttt{59.113\%},
+\textbf{\texttt{{[}1.87921,\ 4.63521{]}}}, \textbf{Y}) \\
+\texttt{2.0} (\texttt{5.12643}) & \texttt{4.66009} (\texttt{3.69099}) &
+\texttt{5.14464} (\texttt{0.355\%}, \texttt{{[}4.55486,\ 5.70483{]}},
+\textbf{Y}) & \textbf{\texttt{5.15060} (\texttt{0.471\%}},
+\texttt{{[}4.55891,\ 5.77797{]}}, \textbf{Y}) & \texttt{5.37735}
+(\texttt{4.895\%}, \texttt{{[}4.64158,\ 6.12407{]}}, \textbf{Y}) \\
+\end{longtable}
+
+Because Fold-(1,3) and Mirror-Scale Moment-ZNE extrapolate the
+denominator \(G_{1d}\) and numerator \(K_{1d}\) linearly before taking
+\(K_{\mathrm{ZNE}}/G_{\mathrm{ZNE}}\) (with \texttt{10,000} valid joint
+bootstrap draws out of \texttt{10,000}), they propagate \(G_{1d}\)
+curvature uncertainty properly: at \(g^2 = 0.8\), \textbf{naive linear
+Ratio-ZNE misses the exact gap (\texttt{3.54789}, \texttt{56.872\%}
+error, exponential Ratio \texttt{3.66656}, \texttt{62.119\%}, exact
+outside the \texttt{99.73\%} CI)}, whereas both Fold-(1,3)
+(\texttt{{[}2.07891,\ 4.36180{]}}) and Mirror-Scale Moment-ZNE
+(\texttt{{[}1.87921,\ 4.63521{]}}) contain \texttt{2.26165} inside their
+\texttt{99.73\%} bootstrap intervals while acknowledging wide
+uncertainty due to weak-coupling depth.
+
+\subsection{\texorpdfstring{4.3 Block-Diagonality, Unconstrained
+\texttt{Q\_leak} Floor Failure, and \texttt{12q} \texttt{3x2}
+Scope}{4.3 Block-Diagonality, Unconstrained Q\_leak Floor Failure, and 12q 3x2 Scope}}\label{block-diagonality-unconstrained-q_leak-floor-failure-and-12q-3x2-scope}
+
+Exact matrix diagnostics verify
+\([H, P_{\mathrm{phys}}] = [O_1, P_{\mathrm{phys}}] = 0\) to machine
+precision (\texttt{max\textbar{}P\ M\ Q\textbar{}}:
+\texttt{G\_0\_1\ =\ 0.0}, \texttt{G\_1\_1\ =\ 0.0},
+\texttt{H\_0\_0\ =\ 0.0}, \texttt{H\_0\_1\ =\ 4.08e-16},
+\texttt{H\_1\_1\ =\ 4.66e-16}), proving that coherences between physical
+qutrit states \(P_{\mathrm{phys}}\) and leaked
+\texttt{\textbar{}11\textgreater{}} states \(Q_{\mathrm{leak}}\) vanish
+identically. However, \texttt{Q\_leak\ M\ Q\_leak} carries large
+unphysical spectrum
+(\texttt{max\textbar{}Q\ H\ Q\textbar{}\ =\ 19.2444},
+\texttt{max\textbar{}Q\ O\_1\^{}2\ Q\textbar{}\ =\ 6.0}).
+\textbf{Crucially, computing worst-case unconstrained \texttt{Q\_leak}
+Spectral Envelopes fails to guarantee positivity
+(\texttt{survives\_positively\ =\ false},
+\texttt{numerator\_min\_margin\ \textless{}\ 0} across all \texttt{7}
+runs: \texttt{-5.312854} to \texttt{-41.510306}),} confirming
+mathematically that certified hardware spectral floors cannot dispense
+with either active \texttt{\textbar{}11\textgreater{}} stabilizer
+leakage post-selection or explicit mirror depolarizing calibration
+(\texttt{shot\_only} floors \texttt{0.67397}--\texttt{3.82479},
+\texttt{mirror\_aligned} floors \texttt{0.09288}--\texttt{3.04335}).
+
+On the \texttt{12q} \texttt{3x2} lattice (\texttt{ibm\_marrakesh},
+\texttt{dc0u37inj2vs73dekb40}, \texttt{9.0} s, \texttt{7} circuits), we
+restrict claims strictly to intensive ground-state energy density and
+\(\langle W_1 \rangle\) (not a \texttt{12q} gap):
+\texttt{E0\_total\ =\ 16.60447} (\texttt{2.76741}/plaq) vs exact
+\texttt{14.2819} (\texttt{2.38032}/plaq, \texttt{16.262\%} err),
+\texttt{W1\_sym\_mag\ =\ 1.16064} vs exact \texttt{1.46252},
+\texttt{alpha\_mirror\_survival\ =\ 0.750182}, and \texttt{all-Z}
+\texttt{\textbar{}11\textgreater{}} \texttt{13.9974\%}
+(\texttt{cal\ \textbar{}00\textgreater{}} \texttt{8.2031\%}) vs legacy
+mixed-QWC \texttt{41.1849\%} (noiseless mixed \texttt{29.6853\%}). Given
+that full 3+1D \(SU(3)\) periodic Krylov/electric dynamics require
+\(>3,200\) CNOT/CZ gates per Trotter step while remaining classically
+tractable in reduced electric sectors, all \texttt{153.47} remaining QPU
+minutes remain conserved.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{5. Live Cloud \texttt{n8n} + Perplexity Referee
+Verdict \& Wave 3
+Roadmap}{5. Live Cloud n8n + Perplexity Referee Verdict \& Wave 3 Roadmap}}\label{live-cloud-n8n-perplexity-referee-verdict-wave-3-roadmap}
+
+We submitted all verified Wave 2 metrics to our private-proxied Modal
+cloud \texttt{n8n@2.48.7} + Perplexity \texttt{sonar-pro} multi-gate
+referee (\texttt{audit/query\_n8n\_wave2\_referee.py} -\textgreater{}
+\texttt{audit/n8n\_wave2\_referee\_verdict.json},
+\texttt{HTTP\ =\ 200}). All four deterministic local gates passed
+(\texttt{status\ =\ "CORE\_GATES\_PASS"},
+\texttt{all\_core\_gates\_passed\ =\ true}): Dirichlet zero-\(E_0\)
+(\texttt{3.553e-15\ \textless{}\ 1e-12}), Duhamel continuum drop
+(\texttt{0.05704\ -\textgreater{}\ 0.04707}, \texttt{-17.48\%}), Rank-4
+Flavor gain (\texttt{+5.01} \(\sigma > 3\)), and barren-zone QPU budget
+conservation (\texttt{9,208} s remaining). At the same time, the
+Perplexity \texttt{sonar-pro} referee returned an appropriately
+stringent
+\textbf{\texttt{NO-GO\ for\ unconditional\ publication\ and\ QPU\ banking\ as\ stated;\ GO\ for\ classical\ follow-up\ after\ artifact\ and\ statistical\ audits}}:
+
+\begin{itemize}
+\tightlist
+\item
+  It flagged that \texttt{Q\_leak} worst-case floor failure is a
+  blocking limitation against unconstrained QPU lower bounds
+  (\texttt{NO-GO\ for\ worst-case\ claim;\ GO\ for\ bounded\ empirical\ claim}).
+\item
+  It emphasized that \texttt{.olean} binaries alone are insufficient for
+  referee scrutiny without full source, pinned toolchain/container
+  digests, and clean theorem-statement audits (satisfied by
+  \texttt{openai\_ym\_capstone/} plus
+  \texttt{concrete\_su3\_verify\_receipt.json}).
+\item
+  It noted that OpenTimestamps proves existence prior to a Bitcoin block
+  height rather than mathematical correctness
+  (\texttt{GO\ as\ provenance\ only}) and requires stamping sources,
+  logs, hashes, and raw data jointly (implemented via our 15-proof
+  SHA-256d Merkle ledger in \texttt{timestamps/}).
+\item
+  It approved the classical
+  \texttt{16\^{}3\ x\ 24\ -\textgreater{}\ 2\^{}3\ x\ 24} 3D spatial
+  Wilson-flow verification on Modal/Docker
+  (\texttt{GO,\ but\ do\ not\ spend\ QPU\ budget}) while holding public
+  Wave 2 publication until provenance hardening and continuum-oriented
+  follow-ups pass independent audit.
+\end{itemize}
+
+In accordance with both the referee feedback and the Wave 3 No-Wrapper
+Rule, all Wave 2 materials remain on local branch
+\texttt{private-wave2-roadmap-su3-heron} with \texttt{origin/master}
+untouched, and Wave 3 focuses strictly on: (1) formalizing
+\textbf{unconditional concrete \texttt{SU(3)} Wilson-action estimates}
+in Lean \texttt{4.32.0} (strong-coupling cluster/Dobrushin decay or an
+unassumed 2:1 block-spin defect bound) without adding conditional
+\texttt{structure} wrappers, and (2) running the reproducible
+Modal/Docker classical
+\texttt{16\^{}3\ x\ 24\ -\textgreater{}\ 2\^{}3\ x\ 24} 3D spatial
+Wilson-flow benchmark at zero QPU spend.
+
+
+\section*{AI Assistance Disclosure}
+The preparation, conversion, revision, or technical review of this paper may have used AI-assisted tools from X.ai, Google Gemini, OpenAI, Anthropic, and Wolfram AI models. These systems were used as assistive instruments for research organization, drafting, coding, mathematical exploration, formatting, or review as applicable. W. Shukla is the responsible author for the submitted text, source selection, interpretation, citations, and final verification. AI output is not treated as an independent author or as evidence without human review.
+
+\section*{Source and Reproducibility Note}
+This Overleaf source was generated from the accompanying Markdown and PDF artifacts in this private repository. The generated two-column layout should be proofread against the source PDF before publication.
+\\end{document}
+
