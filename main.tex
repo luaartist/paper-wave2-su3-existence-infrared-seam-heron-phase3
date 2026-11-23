@@ -33,17 +33,27 @@
     \usepackage{parskip}
   }{% else
     \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+    % Two-column papers get "too airy" fast; keep some breathing room, but tighter.
+    \setlength{\parskip}{3pt plus 1pt minus 1pt}}
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{color}
-\usepackage{fancyvrb}
+% Code blocks (pandoc)
+\usepackage{fvextra} % extends fancyvrb
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
 \newcommand{\VerbBar}{|}
 \newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
-\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
-% Add ',fontsize=\small' for more characters per line
-\newenvironment{Shaded}{}{}
+% Break long lines cleanly in two-column layout; keep readable leading.
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{
+  commandchars=\\\{\},
+  breaklines=true,
+  breakanywhere=true,
+  fontsize=\footnotesize,
+  baselinestretch=1
+}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
 \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
 \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
 \newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
@@ -75,8 +85,11 @@
 \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
 \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
 \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\usepackage{longtable,booktabs,array}
+\usepackage{longtable,booktabs,array,tabularx}
 \usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+\usepackage{dblfloatfix} % improves placement of table* / figure* in twocolumn
+\usepackage{seqsplit} % allow clean line-breaking of long strings (e.g., hashes)
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
 \makeatletter
@@ -90,6 +103,8 @@
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+% Allow line breaks at underscores in \texttt{...} identifiers (helps in 2-column tables).
+\usepackage[strings]{underscore}
 \urlstyle{same}
 \hypersetup{
   pdftitle={Wave 2 Technical Audit: Unconditional Concrete 4D SU(3) Existence Against OpenAI-YM-20261028, Non-Tautological OS/Dirichlet-Duhamel Conditional Bridge Seams, and Offline IBM Heron Phase 3 Hardware Diagnostics},
@@ -189,10 +204,10 @@ partitioned into three strictly non-overlapping epistemic buckets:
   \(g^2 = 2.0\). We also document negative/limiting results cleanly:
   unconstrained non-mirror \texttt{Q\_leak} spectral floors fail
   (\texttt{survives\_positively\ =\ false}) without stabilizer
-  post-selection or mirror calibration, and an independent multi-gate
-  \texttt{n8n} + Perplexity \texttt{sonar-pro} audit recommends holding
-  public Wave 2 release until standalone provenance and continuum
-  follow-ups are complete.
+  post-selection or mirror calibration. For release-readiness, we treat
+  these limitations as a reason to defer any public Wave 2 release until
+  standalone provenance hardening and continuum-oriented follow-ups are
+  complete.
 \end{enumerate}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -209,6 +224,12 @@ or continuum (\(a \to 0\)) analytical bounds in Lean's kernel. To
 enforce complete mathematical candor, Table 1 separates every Wave 2
 output into its exact epistemic tier.
 
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Epistemic partition of all Wave 2 outputs into strictly non-overlapping tiers.}
+\label{tab:epistemic-tiers}
 \begin{tabular}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -226,7 +247,6 @@ What It Does \textbf{NOT} Establish
 \end{minipage} \\
 \midrule\noalign{}
 
-\bottomrule\noalign{}
 
 \textbf{1. Unconditional Lean 4.32.0} & Proved in Lean kernel on
 \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}} (\texttt{0}
@@ -257,7 +277,9 @@ IEEE-754 computation (\texttt{5,280} configs) and NISQ hardware sampling
 \texttt{n8n\_wave2\_referee\_verdict.json} & Zero formal proof force for
 \(L \to \infty, a \to 0\); unconstrained \texttt{Q\_leak} floors fail
 without leakage control \\
+\bottomrule\noalign{}
 \end{tabular}
+\end{table*}
 
 \subsection{1.1 Premise-to-Obligation Audit of the Infrared
 Seam}\label{premise-to-obligation-audit-of-the-infrared-seam}
@@ -276,6 +298,12 @@ premises present in an earlier internal draft and replaces them with
 assumed field directly to the unsolved Clay analytical obligation it
 represents.
 
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Infrared-seam hypotheses: each assumed field corresponds to a distinct open analytical obligation.}
+\label{tab:infrared-seam-hypotheses}
 \begin{tabular}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -290,7 +318,6 @@ Open Clay / Constructive QFT Obligation
 \end{minipage} \\
 \midrule\noalign{}
 
-\bottomrule\noalign{}
 
 \texttt{Î”\_str\_pos}, \texttt{M\_poincare\_pos} & Uniform positive
 retained-space gap \(\Delta_{\mathrm{str}} > 0\) and Dirichlet-Poincare
@@ -315,7 +342,9 @@ blocking scales \(a_k \to 0\) \\
 Analytic continuation / spectral-projection transfer from Euclidean OS
 clustering on \(H_{\mathrm{os}}\) to the reconstructed Wightman
 \texttt{energyMomentum} measure \\
+\bottomrule\noalign{}
 \end{tabular}
+\end{table*}
 
 Once those premises are supplied, Lean unconditionally proves: (i)
 \(\Delta = -\log(e^{-(1-\eta)\min(\Delta_{\mathrm{str}}, M_{\mathrm{poincare}})} + \delta_0) > 0\),
@@ -366,7 +395,7 @@ the concrete \texttt{SU(3)} development into three files tracked in
 \tightlist
 \item
   \texttt{YM\_SU3\_FoundationsAndOSSeam.lean} (\texttt{1,031} lines,
-  \texttt{SHA-256:\ c33ad9a4e8d6bca51577a7a46f5dd46746fcab34dc0f5e29175aa1a4a965277b}):
+  \texttt{SHA-256:\ \seqsplit{c33ad9a4e8d6bca51577a7a46f5dd46746fcab34dc0f5e29175aa1a4a965277b}}):
   imports \texttt{PublicTheory}, \texttt{PublicWilson},
   \texttt{ChallengeSpec}, and \texttt{YM.OS.Core}. Proves closedness
   (\texttt{su3Image\_closed}), bi-directional exponential-generator
@@ -379,7 +408,7 @@ the concrete \texttt{SU(3)} development into three files tracked in
   OS/Dirichlet-Duhamel clustering bridge.
 \item
   \texttt{YM\_ConcreteSU3\_Capstone.lean} (\texttt{74} lines,
-  \texttt{SHA-256:\ bbdd6f4452b5488100d6d92f24de2df841f81db67367b143dbd53546c58f5254}):
+  \texttt{SHA-256:\ \seqsplit{bbdd6f4452b5488100d6d92f24de2df841f81db67367b143dbd53546c58f5254}}):
   imports \texttt{Solution} and \texttt{YM\_SU3\_FoundationsAndOSSeam}.
   Unconditionally proves \texttt{su3Theory}
   (\texttt{YangMills.jointExistence\ su3GaugeGroup\ su3Simple}) and
@@ -387,9 +416,9 @@ the concrete \texttt{SU(3)} development into three files tracked in
   \texttt{su3\_mass\_gap\_from\_os\_dirichlet\_duhamel}.
 \item
   \texttt{AuditSU3Kernel.lean} (\texttt{61} lines,
-  \texttt{SHA-256:\ ebdfc8fa50afb9328bfe9c88e174eb4ac2794ab072eb26a48529470a4a746b40}):
+  \texttt{SHA-256:\ \seqsplit{ebdfc8fa50afb9328bfe9c88e174eb4ac2794ab072eb26a48529470a4a746b40}}):
   modeled on \texttt{OpenAI-YM-20261028/VerifyJoint.lean}, using
-  \texttt{(â†\ getEnv).setExporting\ false} and walking the reachable
+  \texttt{(<- getEnv).setExporting false} and walking the reachable
   dependency graph \texttt{ci.getUsedConstantsAsSet} across all
   \texttt{9} exported roots.
 \end{itemize}
@@ -636,7 +665,7 @@ untouched.
 After saving raw job bitstrings locally into
 \texttt{audit/ibm\_heron\_phase3\_raw\_counts.npz} (\texttt{1,341,641}
 bytes,
-\texttt{SHA-256:\ 3190f43e85e34b21c71bff20a1a5a0b3bdca4528c84a4dc87f8764afe4d639ac}),
+\texttt{SHA-256:\ \seqsplit{3190f43e85e34b21c71bff20a1a5a0b3bdca4528c84a4dc87f8764afe4d639ac}}),
 we executed
 \texttt{audit/heron\_phase3\_offline\_leakage\_and\_moment\_zne\_audit.py\ -\/-offline}
 (\texttt{qpu\_seconds\_spent\_by\_audit\ =\ 0.0},
@@ -759,6 +788,12 @@ vs measured \texttt{3.11391} at \texttt{s=1}, and predicting
 \texttt{G\_1d\_exact\_depol\_formula\ =\ 1.027982} vs measured
 \texttt{1.029083} (\texttt{s=1}).
 
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{ZNE comparisons for the \(8\)q energy-gap proxy: naive linear Ratio-ZNE vs Fold-(1,3) and Mirror-Scale Moment-ZNE.}
+\label{tab:zne-comparison}
 \begin{tabular}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
@@ -779,7 +814,6 @@ Mirror-Scale Moment-ZNE (Err, \texttt{99.73\%} CI, In?)
 \end{minipage} \\
 \midrule\noalign{}
 
-\bottomrule\noalign{}
 
 \texttt{1.2} (\texttt{2.99583}) & \texttt{2.77703} (\texttt{2.45055}) &
 \texttt{2.94027} (\texttt{1.855\%}, \texttt{{[}2.41541,\ 3.41437{]}},
@@ -797,7 +831,9 @@ Mirror-Scale Moment-ZNE (Err, \texttt{99.73\%} CI, In?)
 \textbf{Y}) & \textbf{\texttt{5.15060} (\texttt{0.471\%}},
 \texttt{{[}4.55891,\ 5.77797{]}}, \textbf{Y}) & \texttt{5.37735}
 (\texttt{4.895\%}, \texttt{{[}4.64158,\ 6.12407{]}}, \textbf{Y}) \\
+\bottomrule\noalign{}
 \end{tabular}
+\end{table*}
 
 Because Fold-(1,3) and Mirror-Scale Moment-ZNE extrapolate the
 denominator \(G_{1d}\) and numerator \(K_{1d}\) linearly before taking
@@ -857,61 +893,50 @@ minutes remain conserved.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\section{\texorpdfstring{5. Live Cloud \texttt{n8n} + Perplexity Referee
-Verdict \& Wave 3
-Roadmap}{5. Live Cloud n8n + Perplexity Referee Verdict \& Wave 3 Roadmap}}\label{live-cloud-n8n-perplexity-referee-verdict-wave-3-roadmap}
+\section{5. Release-Readiness Notes \& Wave 3 Roadmap}\label{release-readiness-notes-wave-3-roadmap}
 
-We submitted all verified Wave 2 metrics to our private-proxied Modal
-cloud \texttt{n8n@2.48.7} + Perplexity \texttt{sonar-pro} multi-gate
-referee (\texttt{audit/query\_n8n\_wave2\_referee.py} -\textgreater{}
-\texttt{audit/n8n\_wave2\_referee\_verdict.json},
-\texttt{HTTP\ =\ 200}). All four deterministic local gates passed
-(\texttt{status\ =\ "CORE\_GATES\_PASS"},
-\texttt{all\_core\_gates\_passed\ =\ true}): Dirichlet zero-\(E_0\)
-(\texttt{3.553e-15\ \textless{}\ 1e-12}), Duhamel continuum drop
-(\texttt{0.05704\ -\textgreater{}\ 0.04707}, \texttt{-17.48\%}), Rank-4
-Flavor gain (\texttt{+5.01} \(\sigma > 3\)), and barren-zone QPU budget
-conservation (\texttt{9,208} s remaining). At the same time, the
-Perplexity \texttt{sonar-pro} referee returned an appropriately
-stringent
-\textbf{\texttt{NO-GO\ for\ unconditional\ publication\ and\ QPU\ banking\ as\ stated;\ GO\ for\ classical\ follow-up\ after\ artifact\ and\ statistical\ audits}}:
+We record several deterministic, artifact-backed checks from Wave~2,
+including: Dirichlet zero-\(E_0\) agreement
+(\texttt{3.553e-15\ \textless{}\ 1e-12}), a discrete Duhamel defect
+reduction (\texttt{0.05704\ -\textgreater{}\ 0.04707},
+\texttt{-17.48\%}), Rank-4 Flavor improvement (\texttt{+5.01}
+\(\sigma > 3\)), and explicit QPU budget accounting
+(\texttt{9,208} s remaining).
+we record the following release-readiness constraints and next steps:
 
 \begin{itemize}
 \tightlist
 \item
-  It flagged that \texttt{Q\_leak} worst-case floor failure is a
-  blocking limitation against unconstrained QPU lower bounds
-  (\texttt{NO-GO\ for\ worst-case\ claim;\ GO\ for\ bounded\ empirical\ claim}).
+  \textbf{Hardware-lower-bound limitations:} The observed failure of
+  unconstrained \texttt{Q\_leak} worst-case spectral envelopes
+  (\texttt{survives\_positively\ =\ false}) blocks any worst-case QPU
+  lower-bound framing without additional leakage control (e.g. explicit
+  mirror calibration or stabilizer post-selection). We therefore present
+  only bounded, empirical diagnostics for the Phase~3 runs.
 \item
-  It emphasized that \texttt{.olean} binaries alone are insufficient for
-  referee scrutiny without full source, pinned toolchain/container
-  digests, and clean theorem-statement audits (satisfied by
+  \textbf{Artifact completeness:} For third-party reproducibility, Lean
+  \texttt{.olean} binaries are not sufficient on their own. Public release
+  should include full source, pinned toolchain/container digests, and an
+  explicit theorem-statement audit trail (e.g.
   \texttt{openai\_ym\_capstone/} plus
   \texttt{concrete\_su3\_verify\_receipt.json}).
 \item
-  It noted that OpenTimestamps proves existence prior to a Bitcoin block
-  height rather than mathematical correctness
-  (\texttt{GO\ as\ provenance\ only}) and requires stamping sources,
-  logs, hashes, and raw data jointly (implemented via our 15-proof
-  SHA-256d Merkle ledger in \texttt{timestamps/}).
+  \textbf{Timestamping scope:} Timestamp anchoring is treated as
+  provenance-only (existence-by-a-given-time), not correctness.
+  Provenance should bind sources, logs, hashes, and raw data jointly.
 \item
-  It approved the classical
-  \texttt{16\^{}3\ x\ 24\ -\textgreater{}\ 2\^{}3\ x\ 24} 3D spatial
-  Wilson-flow verification on Modal/Docker
-  (\texttt{GO,\ but\ do\ not\ spend\ QPU\ budget}) while holding public
-  Wave 2 publication until provenance hardening and continuum-oriented
-  follow-ups pass independent audit.
+  \textbf{Compute-budget policy:} Remaining QPU budget is conserved until
+  continuum-relevant targets and statistical power are explicitly
+  justified. In the interim, classical follow-up computations (e.g.
+  Wilson-flow or finite-volume cross-checks) are prioritized.
 \end{itemize}
 
-In accordance with both the referee feedback and the Wave 3 No-Wrapper
-Rule, all Wave 2 materials remain on local branch
-\texttt{private-wave2-roadmap-su3-heron} with \texttt{origin/master}
-untouched, and Wave 3 focuses strictly on: (1) formalizing
-\textbf{unconditional concrete \texttt{SU(3)} Wilson-action estimates}
-in Lean \texttt{4.32.0} (strong-coupling cluster/Dobrushin decay or an
-unassumed 2:1 block-spin defect bound) without adding conditional
-\texttt{structure} wrappers, and (2) running the reproducible
-Modal/Docker classical
+In accordance with the Wave~3 No-Wrapper Rule, Wave~3 focuses strictly
+on: (1) formalizing \textbf{unconditional concrete \texttt{SU(3)}
+Wilson-action estimates} in Lean \texttt{4.32.0} (e.g.
+strong-coupling cluster/Dobrushin decay or an unassumed 2:1 block-spin
+defect bound) without adding conditional \texttt{structure} wrappers,
+and (2) running the reproducible classical
 \texttt{16\^{}3\ x\ 24\ -\textgreater{}\ 2\^{}3\ x\ 24} 3D spatial
 Wilson-flow benchmark at zero QPU spend.
 
