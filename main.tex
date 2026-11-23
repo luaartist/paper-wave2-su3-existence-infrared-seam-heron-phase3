@@ -209,7 +209,7 @@ or continuum (\(a \to 0\)) analytical bounds in Lean's kernel. To
 enforce complete mathematical candor, Table 1 separates every Wave 2
 output into its exact epistemic tier.
 
-\begin{longtable}[]{@{}
+\begin{tabular}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -225,9 +225,9 @@ Representative Verified Artifacts / Theorems
 What It Does \textbf{NOT} Establish
 \end{minipage} \\
 \midrule\noalign{}
-\endhead
+
 \bottomrule\noalign{}
-\endlastfoot
+
 \textbf{1. Unconditional Lean 4.32.0} & Proved in Lean kernel on
 \texttt{{[}propext,\ Classical.choice,\ Quot.sound{]}} (\texttt{0}
 \texttt{sorry}, \texttt{0} custom axioms) & \texttt{su3GaugeGroup},
@@ -257,7 +257,7 @@ IEEE-754 computation (\texttt{5,280} configs) and NISQ hardware sampling
 \texttt{n8n\_wave2\_referee\_verdict.json} & Zero formal proof force for
 \(L \to \infty, a \to 0\); unconstrained \texttt{Q\_leak} floors fail
 without leakage control \\
-\end{longtable}
+\end{tabular}
 
 \subsection{1.1 Premise-to-Obligation Audit of the Infrared
 Seam}\label{premise-to-obligation-audit-of-the-infrared-seam}
@@ -276,7 +276,7 @@ premises present in an earlier internal draft and replaces them with
 assumed field directly to the unsolved Clay analytical obligation it
 represents.
 
-\begin{longtable}[]{@{}
+\begin{tabular}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
@@ -289,9 +289,9 @@ Exact Mathematical Content Assumed in \texttt{hIR}
 Open Clay / Constructive QFT Obligation
 \end{minipage} \\
 \midrule\noalign{}
-\endhead
+
 \bottomrule\noalign{}
-\endlastfoot
+
 \texttt{Î”\_str\_pos}, \texttt{M\_poincare\_pos} & Uniform positive
 retained-space gap \(\Delta_{\mathrm{str}} > 0\) and Dirichlet-Poincare
 remainder floor \(M_{\mathrm{poincare}} > 0\) & Proving
@@ -315,7 +315,7 @@ blocking scales \(a_k \to 0\) \\
 Analytic continuation / spectral-projection transfer from Euclidean OS
 clustering on \(H_{\mathrm{os}}\) to the reconstructed Wightman
 \texttt{energyMomentum} measure \\
-\end{longtable}
+\end{tabular}
 
 Once those premises are supplied, Lean unconditionally proves: (i)
 \(\Delta = -\log(e^{-(1-\eta)\min(\Delta_{\mathrm{str}}, M_{\mathrm{poincare}})} + \delta_0) > 0\),
@@ -488,7 +488,7 @@ machine-precision agreement
 observables on \(3^3\), \texttt{dirichlet\_E0\_subtraction\ =\ 0.0})
 over \(g^2 \in [0.8, 25.0]\):
 
-\begin{longtable}[]{@{}
+\begin{tabular}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
@@ -510,9 +510,9 @@ Double-Commutator RHS
 Abs Error
 \end{minipage} \\
 \midrule\noalign{}
-\endhead
+
 \bottomrule\noalign{}
-\endlastfoot
+
 \texttt{25.0} & \texttt{0.119988} & \texttt{1.741e-17} &
 \texttt{33.34333507} & \texttt{33.34333507} & \texttt{0.0} \\
 \texttt{15.0} & \texttt{0.1999444} & \texttt{3.349e-17} &
@@ -527,7 +527,7 @@ Abs Error
 \texttt{1.81491003} & \texttt{1.81491003} & \texttt{4.441e-16} \\
 \texttt{0.8} & \texttt{3.29129142} & \texttt{2.073e-15} &
 \texttt{1.34671238} & \texttt{1.34671238} & \texttt{2.22e-16} \\
-\end{longtable}
+\end{tabular}
 
 Furthermore, because the real trace of \(SU(3)\) matrices takes values
 in \([-3/2, 3]\) (Waitz/deltoid bound), shifting the OS plaquette
@@ -666,7 +666,7 @@ bitstring aggregation! Filtering strictly to \textbf{\texttt{all-Z}
 isolates actual physical + readout leakage across all \texttt{7}
 eight-qubit runs (Table 3).
 
-\begin{longtable}[]{@{}
+\begin{tabular}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
@@ -695,9 +695,9 @@ Legacy Mixed
 TREX \texttt{eps\_leak} (\texttt{99.73\%} UB)
 \end{minipage} \\
 \midrule\noalign{}
-\endhead
+
 \bottomrule\noalign{}
-\endlastfoot
+
 \texttt{g2=1.2} (\texttt{s=1}) & \texttt{kingston} & \texttt{26.00\%} &
 \textbf{\texttt{6.35\%}} (\texttt{1.76\%}) & \texttt{4.52\%} &
 \texttt{17.48\%} & \texttt{31.78\%} & \texttt{5.26\%}
@@ -726,7 +726,7 @@ TREX \texttt{eps\_leak} (\texttt{99.73\%} UB)
 \textbf{\texttt{10.81\%}} (\texttt{3.07\%}) & \texttt{8.37\%} &
 \texttt{35.68\%} & \texttt{39.59\%} & \texttt{8.76\%}
 (\texttt{10.70\%}) \\
-\end{longtable}
+\end{tabular}
 
 \subsection{\texorpdfstring{4.2 Exact Depolarizing Mechanism for
 \(G_{1d} > 1\) and the \(g^2 = 0.8\) Naive Ratio-ZNE
@@ -759,7 +759,7 @@ vs measured \texttt{3.11391} at \texttt{s=1}, and predicting
 \texttt{G\_1d\_exact\_depol\_formula\ =\ 1.027982} vs measured
 \texttt{1.029083} (\texttt{s=1}).
 
-\begin{longtable}[]{@{}
+\begin{tabular}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
@@ -778,9 +778,9 @@ Fold-(1,3) Moment-ZNE (Err, \texttt{99.73\%} CI, In?)
 Mirror-Scale Moment-ZNE (Err, \texttt{99.73\%} CI, In?)
 \end{minipage} \\
 \midrule\noalign{}
-\endhead
+
 \bottomrule\noalign{}
-\endlastfoot
+
 \texttt{1.2} (\texttt{2.99583}) & \texttt{2.77703} (\texttt{2.45055}) &
 \texttt{2.94027} (\texttt{1.855\%}, \texttt{{[}2.41541,\ 3.41437{]}},
 \textbf{Y}) & \texttt{2.94403} (\texttt{1.729\%},
@@ -797,7 +797,7 @@ Mirror-Scale Moment-ZNE (Err, \texttt{99.73\%} CI, In?)
 \textbf{Y}) & \textbf{\texttt{5.15060} (\texttt{0.471\%}},
 \texttt{{[}4.55891,\ 5.77797{]}}, \textbf{Y}) & \texttt{5.37735}
 (\texttt{4.895\%}, \texttt{{[}4.64158,\ 6.12407{]}}, \textbf{Y}) \\
-\end{longtable}
+\end{tabular}
 
 Because Fold-(1,3) and Mirror-Scale Moment-ZNE extrapolate the
 denominator \(G_{1d}\) and numerator \(K_{1d}\) linearly before taking
@@ -921,5 +921,7 @@ The preparation, conversion, revision, or technical review of this paper may hav
 
 \section*{Source and Reproducibility Note}
 This Overleaf source was generated from the accompanying Markdown and PDF artifacts in this private repository. The generated two-column layout should be proofread against the source PDF before publication.
-\\end{document}
+\end{document}
+
+
 
